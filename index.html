@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bienvenido al Domo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="idioma-discreto">
+        <select id="selector_idioma" onchange="cambiarIdioma()">
+            <option value="es">🇪🇸 ES</option>
+            <option value="en">🇺🇸 EN</option>
+        </select>
+    </div>
+    <div class="logo-container">
+        <img src="img/logo.webp" alt="Logo Domoshuella">
+        <p id="txt_confirmacion" class="mensaje-confirmacion">Te va a llegar un correo electrónico para confirmar tu cuenta. Es solamente darle clic y listo, ¡nada más!</p>
+    </div>
+    <div id="step1" class="step active">
+        <h2 id="txt_registro">Registro del Domo</h2>
+        <div class="form-group">
+            <label id="txt_nombre">Nombre Completo</label>
+            <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+        </div>
+        <div class="form-group">
+            <label id="txt_correo">Correo Electrónico</label>
+            <input type="email" id="email" required placeholder="juan@gmail.com">
+            <span id="error_correo" class="mensaje-error"></span>
+        </div>
+        <div class="form-group">
+            <label id="txt_telefono">Número de Teléfono</label>
+            <input type="tel" id="telefono" required placeholder="+56912345678">
+        </div>
+        <div class="form-group">
+            <label id="txt_cumpleanos">Día y Mes de Cumpleaños</label>
+            <div style="display: flex; gap: 10px;">
+                <select id="cumple_dia" required style="flex: 1;">
+                    <option value="" disabled selected id="txt_dia">Día</option>
+                    </select>
+                <select id="cumple_mes" required style="flex: 1;">
+                    <option value="" disabled selected id="txt_mes">Mes</option>
+                    <option value="01" id="mes_1">Enero</option>
+                    <option value="02" id="mes_2">Febrero</option>
+                    <option value="03" id="mes_3">Marzo</option>
+                    <option value="04" id="mes_4">Abril</option>
+                    <option value="05" id="mes_5">Mayo</option>
+                    <option value="06" id="mes_6">Junio</option>
+                    <option value="07" id="mes_7">Julio</option>
+                    <option value="08" id="mes_8">Agosto</option>
+                    <option value="09" id="mes_9">Septiembre</option>
+                    <option value="10" id="mes_10">Octubre</option>
+                    <option value="11" id="mes_11">Noviembre</option>
+                    <option value="12" id="mes_12">Diciembre</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label id="txt_checkout">Fecha de Check-out</label>
+            <input type="date" id="checkout" required>
+        </div>
+        <div class="form-group">
+            <label class="terminos-label">
+                <span id="txt_terminos">¿Aceptas los términos y condiciones de estadía?</span>
+                <br>
+                <a href="terminos.pdf" target="_blank" class="link-terminos" id="txt_leer_terminos">📄 Leer términos y condiciones</a>
+            </label>
+            <div class="terminos-options">
+                <label><input type="radio" name="terminos" value="Si" checked> <span id="txt_si">Sí</span></label>
+                <label><input type="radio" name="terminos" value="No"> <span id="txt_no">No</span></label>
+            </div>
+        </div>
+        <div id="error_general" class="mensaje-error" style="text-align: center; margin-bottom: 10px;"></div>
+        <button onclick="guardarHuesped()" id="txt_btn_siguiente">Ingresar</button>
+    </div>
+    <div id="step2" class="step">
+        <h2 id="txt_servicios">Servicios del Domo</h2>
+        <p style="text-align: center;" id="txt_ayuda">¿En qué podemos ayudarte hoy?</p>
+        <button class="btn-order" onclick="contactarWhatsApp()" id="txt_btn_wp">💬 Hablar por WhatsApp</button>
+        <button class="btn-order" onclick="window.open('https://www.huellablancadomos.cl/')" id="txt_btn_web">🌐 Visitar nuestra página web</button>
+        <button class="btn-google" onclick="window.open('https://search.google.com/local/writereview?placeid=ChIJV2ACEB-zbJYRX7PrjJSZNbI', '_blank')" id="txt_btn_google">⭐ Déjanos tu opinión en Google</button>
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+        <h3 style="text-align: center; margin-bottom: 10px; font-size: 16px;" id="txt_explora">Explora los alrededores</h3>
+        <div class="activities-carousel">
+            <div class="activity-card">
+                <img src="img/conguillio.webp" alt="Parque Nacional Conguillio">
+                <p id="act_1">Parque Nacional Conguillio</p>
+            </div>
+            <div class="activity-card">
+                <img src="img/malleco.webp" alt="Termas de Malleco">
+                <p id="act_2">Termas de Malleco</p>
+            </div>
+            <div class="activity-card">
+                <img src="img/corralco.webp" alt="Corralco">
+                <p id="act_3">Corralco (Centro de ski)</p>
+            </div>
+            <div class="activity-card">
+                <img src="img/lagunablanca.webp" alt="Laguna Blanca">
+                <p id="act_4">Laguna Blanca</p>
+            </div>
+            <div class="activity-card">
+                <img src="img/lagunaicalma.webp" alt="Laguna Icalma">
+                <p id="act_5">Laguna Icalma</p>
+            </div>
+            <div class="activity-card">
+                <img src="img/volcanlonquimay.webp" alt="Volcán Lonquimay">
+                <p id="act_6">Volcán Lonquimay</p>
+            </div>
+            <div class="activity-card">
+                <img src="img/volcanllaima.webp" alt="Volcán Llaima">
+                <p id="act_7">Volcán Llaima</p>
+            </div>
+        </div>
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+        <button class="btn-reset" onclick="reiniciarRegistro()" id="txt_btn_reset">🔄 Registrar nueva estadía</button>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
